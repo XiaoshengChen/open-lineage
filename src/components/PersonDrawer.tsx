@@ -105,7 +105,7 @@ export function PersonDrawer({
                       className="w-24 shrink-0 overflow-hidden rounded-md border border-[#e6dfd2]"
                       onClick={() => onSelectArtifact(artifact.id)}
                     >
-                      <ArtifactVisual artifact={artifact} className="h-28 w-full" />
+                      <ArtifactVisual artifact={artifact} className="h-28 w-full object-cover" />
                     </button>
                   ))}
                 </div>

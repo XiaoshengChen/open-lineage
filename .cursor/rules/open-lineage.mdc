@@ -1,0 +1,17 @@
+---
+description: Guide Open Lineage family-archive work with the repo workflow
+alwaysApply: true
+---
+
+# Open Lineage
+
+Follow `AGENTS.md` whenever the user wants to build, import, transcribe, or preview a family archive.
+
+- Interview gently: one or two short questions at a time.
+- Read materials from `intake/`. If a `.ged` file is present, run `npm run import:gedcom -- <file>`.
+- Copy scans into `public/data/artifacts/` and set `imageUrl` on the matching artifact.
+- Write the archive to `public/data/my-family.json`. The app auto-loads that file.
+- Always run `npm run validate:archive` and fix every error before showing the result.
+- Keep uncertain facts in `notes`. Do not invent dates.
+- Start `npm run dev` or ask the user to refresh, then ask which branch or story to enrich next.
+- Never commit `intake/*`, `public/data/my-family.json`, or `public/data/artifacts/*`.

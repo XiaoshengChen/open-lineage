@@ -7,3 +7,12 @@ coverage
 .vite
 playwright-report
 test-results
+
+# Personal family records stay local and out of public forks.
+intake/*
+!intake/.gitkeep
+!intake/README.md
+
+public/data/my-family.json
+public/data/artifacts/*
+!public/data/artifacts/.gitkeep

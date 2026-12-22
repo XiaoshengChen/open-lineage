@@ -22,6 +22,7 @@ import {
 } from './lib/storage'
 import { uid } from './lib/ids'
 import { maxKnownGeneration } from './lib/relationships'
+import { hydrateFamilyArchive } from './lib/familyArchive'
 
 const VIEWS: { id: ViewId; label: string }[] = [
   { id: 'tree', label: 'Tree' },
@@ -38,6 +39,7 @@ export default function App() {
   const [slot, setSlot] = useState<TreeSlot>(() => loadActiveTree())
   const [userArchive, setUserArchive] = useState<Archive>(() => loadStoredArchive() ?? createBlankArchive())
   const [demoArchive, setDemoArchive] = useState<Archive>(demo)
+  const [hydrated, setHydrated] = useState(false)
   const archive = slot === 'demo' ? demoArchive : userArchive
   const setArchive = (next: Archive) => {
     if (slot === 'demo') setDemoArchive(next)
@@ -65,6 +67,23 @@ export default function App() {
   const [yearFilter, setYearFilter] = useState('all')
   const fileRef = useRef<HTMLInputElement>(null)
   const jsonRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    hydrateFamilyArchive()
+      .then((loaded) => {
+        if (cancelled) return
+        if (loaded.userArchive) setUserArchive(loaded.userArchive)
+        setSlot(loaded.slot)
+        setHydrated(true)
+      })
+      .catch(() => {
+        if (!cancelled) setHydrated(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     setRootId(archive.rootPersonId)
@@ -106,6 +125,14 @@ export default function App() {
     setMenuOpen(false)
   }
 
+  if (!hydrated) {
+    return (
+      <div className="paper-grain flex h-full w-full items-center justify-center">
+        <p className="serif text-2xl italic text-[#5c564c]">Opening the archive…</p>
+      </div>
+    )
+  }
+
   return (
     <div className="paper-grain relative h-full w-full overflow-hidden">
       {!artifactId ? (
@@ -117,10 +144,10 @@ export default function App() {
           {menuOpen ? (
             <div className="pill mt-2 w-64 rounded-2xl p-2 text-sm">
               <button className="block w-full rounded-xl px-3 py-2 text-left hover:bg-[#f4f1ea]" onClick={() => switchSlot('demo')}>
-                Hartwell demo archive
+                Hartwell Demo
               </button>
               <button className="block w-full rounded-xl px-3 py-2 text-left hover:bg-[#f4f1ea]" onClick={() => switchSlot('user')}>
-                My tree
+                My Family Archive
               </button>
               <button className="block w-full rounded-xl px-3 py-2 text-left hover:bg-[#f4f1ea]" onClick={() => fileRef.current?.click()}>
                 Import GEDCOM
@@ -198,7 +225,10 @@ export default function App() {
             <button
               key={item.id}
               className={`rounded-full px-3 py-2 ${view === item.id ? 'bg-white font-semibold shadow-sm' : 'text-[#5c564c]'}`}
-              onClick={() => setView(item.id)}
+              onClick={() => {
+                setView(item.id)
+                setPerson(null)
+              }}
             >
               {item.label}
             </button>
