@@ -2,6 +2,7 @@ import type { Archive } from '../types'
 
 const KEY = 'open-lineage.archive.v1'
 const TREE_KEY = 'open-lineage.active-tree.v1'
+const FINGERPRINT_KEY = 'open-lineage.my-family.fingerprint.v1'
 
 export type TreeSlot = 'demo' | 'user'
 
@@ -30,4 +31,16 @@ export function loadActiveTree(): TreeSlot {
 
 export function saveActiveTree(slot: TreeSlot): void {
   localStorage.setItem(TREE_KEY, slot)
+}
+
+export function loadFamilyFingerprint(): string | null {
+  return localStorage.getItem(FINGERPRINT_KEY)
+}
+
+export function saveFamilyFingerprint(fingerprint: string): void {
+  localStorage.setItem(FINGERPRINT_KEY, fingerprint)
+}
+
+export function clearFamilyFingerprint(): void {
+  localStorage.removeItem(FINGERPRINT_KEY)
 }

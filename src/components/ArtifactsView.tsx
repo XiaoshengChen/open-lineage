@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Archive, Artifact, ArtifactCategory } from '../types'
 import { ArtifactVisual } from './ArtifactVisual'
 
@@ -70,7 +70,7 @@ export function ArtifactsView({
               className="overflow-hidden rounded-sm shadow-[0_10px_24px_rgba(50,40,20,0.08)]"
               style={{ transform: `rotate(${index % 2 === 0 ? -0.6 : 0.5}deg)` }}
             >
-              <ArtifactVisual artifact={artifact} className="h-auto w-full" />
+              <ArtifactVisual artifact={artifact} className="h-auto w-full" fit="contain" />
             </div>
             <div className="serif mt-2 text-base">{artifact.title}</div>
             <div className="text-xs text-[#5c564c]">{artifact.date}</div>
@@ -98,6 +98,11 @@ export function ArtifactViewer({
   const [info, setInfo] = useState(true)
   const [parsed, setParsed] = useState(false)
   const [lang, setLang] = useState<'original' | 'english' | 'french' | 'chinese'>('english')
+  const viewerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    viewerRef.current?.focus()
+  }, [activeId])
 
   if (!artifact) return null
 
@@ -120,6 +125,7 @@ export function ArtifactViewer({
     <div
       className="fixed inset-0 z-[1200] flex bg-[#111] text-[#f4f1ea]"
       tabIndex={0}
+      ref={viewerRef}
       onKeyDown={(event) => {
         if (event.key === 'Escape') onClose()
         if (event.key === 'ArrowRight') go(1)
@@ -148,7 +154,7 @@ export function ArtifactViewer({
             ‹
           </button>
           <div style={{ transform: `scale(${zoom})` }} className="transition-transform">
-            <ArtifactVisual artifact={artifact} className="h-[70vh] w-auto shadow-2xl" />
+            <ArtifactVisual artifact={artifact} className="max-h-[70vh] max-w-[min(70vw,720px)] w-auto shadow-2xl" fit="contain" />
           </div>
           <button className="absolute right-4 text-3xl text-white/70" onClick={() => go(1)}>
             ›

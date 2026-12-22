@@ -88,6 +88,8 @@ export interface Artifact {
   personIds: string[]
   visual: ArtifactVisual
   parsedText: ParsedText
+  /** Optional scan or photo. Relative URLs such as `./data/artifacts/letter.jpg` are served from `public/`. */
+  imageUrl?: string
 }
 
 export interface LifeEvent {

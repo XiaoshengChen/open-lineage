@@ -39,34 +39,47 @@ Tyler’s demo set the design direction and vision for Open Lineage: warm paper,
 
 ![Family book](docs/screenshots/summary.png)
 
-## Quick start
+## How to use
+
+### Build Your Own Tree with an AI Agent (Recommended)
+
+1. Clone and install:
+
+```bash
+git clone https://github.com/XiaoshengChen/open-lineage.git
+cd open-lineage
+npm install
+```
+
+2. Optionally drop scans, photos, letters, PDFs, notes, or a `.ged` GEDCOM file into [`intake/`](intake/README.md). You can also start from conversation alone.
+
+3. Open the repository in **Cursor**, **Claude Code**, **Codex**, **Windsurf**, or another coding agent and paste:
+
+```text
+Guide me through building my family tree with Open Lineage.
+```
+
+The agent reads `AGENTS.md` or `CLAUDE.md`, interviews you a question or two at a time, writes `public/data/my-family.json`, and runs `npm run validate:archive` until the file is sound. The app auto-loads that archive, so you can refresh and see your own tree without clicking **Import JSON**. Personal files in `intake/`, `public/data/my-family.json`, and `public/data/artifacts/` stay gitignored.
+
+The longer schema and prompt live in [docs/ai-workflow.md](docs/ai-workflow.md).
+
+### Explore the Demo
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL Vite prints. To make a production build:
+Open the local URL Vite prints. The fictional Hartwell archive is ready immediately, including pedigree collapse, translated transcriptions, and a 19-generation depth control. Use the **Family Tree** menu to switch between **Hartwell Demo** and **My Family Archive**.
+
+To make a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The app is a static Vite + React + TypeScript frontend. It can be hosted on GitHub Pages, Vercel, Netlify, or any static file host. `vite.config.ts` uses a relative base so the build can live in a subdirectory.
-
-## Tests
-
-```bash
-npm test
-npm run typecheck
-```
-
-Unit tests cover GEDCOM parse/export round-trips and the multi-path pedigree finder used when cousin marriage collapses a tree.
-
-## Import a real tree
-
-### GEDCOM
+### Import GEDCOM / JSON manually
 
 Most genealogy apps can export GEDCOM (`.ged`):
 
@@ -75,21 +88,33 @@ Most genealogy apps can export GEDCOM (`.ged`):
 - Gramps: Family Trees → Export → GEDCOM
 - MyHeritage: Family Tree → Export to GEDCOM
 
-In Open Lineage, open the **Family Tree** menu and choose **Import GEDCOM**. The file becomes **My tree** and is saved in the browser. GEDCOM carries people, sexes, dates, and family links. Documents, translations, and chapters travel more completely in JSON.
-
-### JSON archive
+In Open Lineage, open the **Family Tree** menu and choose **Import GEDCOM**. The file becomes **My Family Archive** and is saved in the browser. GEDCOM carries people, sexes, dates, and family links. Documents, translations, and chapters travel more completely in JSON.
 
 Choose **Import JSON** for a full Open Lineage archive: people, places, artifacts, events, and chapters. **Export JSON** writes the current archive back out. **Export GEDCOM** writes a portable tree for other genealogy software.
 
 **Reset to demo** restores the Hartwell sample and clears the local user tree.
 
-## AI document ingestion
+### CLI Commands
 
-If you have a folder of scans, letters, and notes, use the schema and prompt in [docs/ai-workflow.md](docs/ai-workflow.md). The workflow is meant for Codex, Cursor, Claude Code, or a similar coding agent: extract people and sources, keep uncertain claims in notes, and emit one JSON archive you can import.
+```bash
+npm run init:family
+npm run import:gedcom -- intake/family.ged
+npm run validate:archive
+npm test
+npm run typecheck
+```
 
-## Data and privacy
+- `init:family` creates a blank `public/data/my-family.json` if it does not exist. Pass `--force` to overwrite.
+- `import:gedcom` converts a `.ged` file into an Open Lineage JSON archive. The default output is `public/data/my-family.json`.
+- `validate:archive` checks schema, references, dates, coordinates, and local image files. It prints structured errors and exits non-zero on failure. With no path, it validates `public/data/my-family.json` when present, otherwise the Hartwell demo archive.
 
-Edits stay in `localStorage` on your machine. There is no backend and no account. The Places view uses a bundled Natural Earth world map, so the archive remains usable offline.
+Unit tests cover GEDCOM parse/export round-trips, archive validation, GEDCOM-to-archive conversion, and the multi-path pedigree finder used when cousin marriage collapses a tree.
+
+### Hosting / Privacy
+
+The app is a static Vite + React + TypeScript frontend. It can be hosted on GitHub Pages, Vercel, Netlify, or any static file host. `vite.config.ts` uses a relative base so the build can live in a subdirectory.
+
+Edits stay in `localStorage` on your machine. There is no backend and no account. The Places view uses a bundled Natural Earth world map, so the archive remains usable offline. Keep living family records in the gitignored intake and `public/data` paths unless you deliberately want them in the repository.
 
 ## License
 

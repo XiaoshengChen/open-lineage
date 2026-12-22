@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type { Artifact } from '../types'
 
 function rng(seed: number) {
@@ -12,10 +13,37 @@ function rng(seed: number) {
 export function ArtifactVisual({
   artifact,
   className = '',
+  fit = 'cover',
 }: {
   artifact: Artifact
   className?: string
+  fit?: 'cover' | 'contain'
 }) {
+  const [imageFailed, setImageFailed] = useState(false)
+
+  useEffect(() => {
+    setImageFailed(false)
+  }, [artifact.id, artifact.imageUrl])
+
+  if (artifact.imageUrl && !imageFailed) {
+    return (
+      <img
+        src={artifact.imageUrl}
+        alt={artifact.title}
+        className={className}
+        style={{
+          objectFit: fit,
+          background: fit === 'contain' ? '#111' : undefined,
+        }}
+        onError={() => setImageFailed(true)}
+      />
+    )
+  }
+
+  return <ProceduralVisual artifact={artifact} className={className} />
+}
+
+function ProceduralVisual({ artifact, className }: { artifact: Artifact; className: string }) {
   const random = rng(artifact.visual.seed)
   const paper = artifact.visual.kind === 'portrait' ? '#d7c19a' : artifact.visual.kind === 'newspaper' ? '#efe6d2' : '#ead9b8'
   const ink = '#3a2f24'

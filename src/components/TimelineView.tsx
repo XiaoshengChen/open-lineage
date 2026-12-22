@@ -39,7 +39,7 @@ export function TimelineView({
                 <p className="mt-3 max-w-2xl leading-7 text-[#3f3a33]">{event.description}</p>
                 {artifact ? (
                   <button className="mt-4 block w-40 overflow-hidden rounded-sm" onClick={() => onArtifact(artifact.id)}>
-                    <ArtifactVisual artifact={artifact} className="h-auto w-full" />
+                    <ArtifactVisual artifact={artifact} className="h-auto w-full" fit="contain" />
                   </button>
                 ) : null}
                 <div className="mt-4 flex flex-wrap gap-2">

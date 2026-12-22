@@ -26,7 +26,7 @@ export function createBlankArchive(): Archive {
         kicker: 'Open Lineage · A blank book',
         title: 'Begin the archive',
         paragraphs: [
-          'This tree is empty on purpose. Add a parent, import a GEDCOM file from Ancestry, FamilySearch, Gramps, or MyHeritage, or drop in a JSON archive prepared with the AI workflow.',
+          'This tree is empty on purpose. Add a parent, import a GEDCOM file from Ancestry, FamilySearch, Gramps, or MyHeritage, or ask a coding agent to write public/data/my-family.json.',
           'Every person you add can carry a story, sources, and notes. The fan chart, timeline, map, and family book will grow with the records.',
         ],
         citations: [],

@@ -52,7 +52,7 @@ export function SummaryView({
                 ))}
                 {illustration ? (
                   <button className="mx-auto mt-8 block w-56" onClick={() => onArtifact(illustration.id)}>
-                    <ArtifactVisual artifact={illustration} className="h-auto w-full shadow-md" />
+                    <ArtifactVisual artifact={illustration} className="h-auto w-full shadow-md" fit="contain" />
                     <div className="mt-2 text-center text-sm text-[#5c564c] italic">{illustration.title}</div>
                   </button>
                 ) : null}

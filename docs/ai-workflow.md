@@ -1,51 +1,61 @@
 # AI ingestion workflow
 
-Open Lineage is a local-first archive. You can turn a folder of scanned family papers into a working tree by asking Codex, Cursor, or Claude Code to emit one JSON file that matches the schema below.
+Open Lineage is a local-first archive. The smoothest path is to open this repository in Codex, Cursor, Claude Code, Windsurf, or a similar coding agent and let it follow `AGENTS.md`.
+
+The app auto-loads `public/data/my-family.json` on startup. After the agent writes that file and `npm run validate:archive` passes, refresh the browser to see **My Family Archive**. **Import JSON** is still available for a one-off file.
 
 The sample Hartwell archive in this repository is fictional. Use the same shape for a real family.
 
 ## 1. Gather the folder
 
-Collect scans, photos, PDFs, and notes in one directory:
+Drop scans, photos, PDFs, GEDCOM files, and notes into `intake/`:
 
 ```text
-family-scans/
+intake/
   1548-york-baptism.jpg
   1682-la-rochelle-note.jpg
   1892-marriage-bond.pdf
+  family.ged
   notes.md
 ```
 
 Keep original filenames if they already contain a date or place. Do not upload private papers to a public model unless you are comfortable with that service’s retention policy.
 
-## 2. Ask the model for a single archive
+`intake/*`, `public/data/my-family.json`, and `public/data/artifacts/*` are gitignored so a public fork does not publish living family records.
 
-Paste this prompt, then attach or point the agent at the folder:
+## 2. Ask the agent to build the archive
+
+Paste this prompt:
+
+```text
+Guide me through building my family tree with Open Lineage.
+```
+
+The agent should interview you briefly, read `intake/`, and write the archive for you. If you prefer a more explicit prompt:
 
 ```text
 You are building an Open Lineage archive.
 
-Read every file in this folder. Extract people, relationships, dates, places,
-events, and document transcriptions. Translate non-English text into English,
-French, and Chinese when you can do so faithfully. If a fact is uncertain,
-keep it in notes rather than inventing a date.
+Read every file in intake/. If a .ged file is present, run
+npm run import:gedcom -- <file> first. Extract people, relationships,
+dates, places, events, and document transcriptions. Translate non-English
+text into the languages I asked for when you can do so faithfully.
+If a fact is uncertain, keep it in notes rather than inventing a date.
 
-Return one JSON object that validates against the Open Lineage schema:
-- people with fatherId / motherId / spouseIds
-- places with latitude and longitude
-- artifacts with parsedText in original, english, french, and chinese
-- events linked to people, places, and artifacts
-- chapters for a short family book, with numbered citations
+Copy real scans into public/data/artifacts/ and set artifact.imageUrl
+to a relative URL such as ./data/artifacts/1892-marriage-bond.jpg.
+Keep a procedural visual on every artifact as a fallback.
 
-Use stable kebab-case ids. Set rootPersonId to the living person the tree
-should open on. Do not include commentary outside the JSON.
+Write one JSON object to public/data/my-family.json that validates
+against the Open Lineage schema, then run npm run validate:archive
+and fix every reported error.
 ```
 
 ## 3. Schema
 
 ```json
 {
-  "id": "family-archive",
+  "id": "my-family",
   "title": "The Family Archive",
   "subtitle": "Short description",
   "rootPersonId": "person-id",
@@ -86,6 +96,7 @@ should open on. Do not include commentary outside the JSON.
       "placeId": "york",
       "description": "What the document is and why it matters.",
       "personIds": ["person-id"],
+      "imageUrl": "./data/artifacts/1548-york-baptism.jpg",
       "visual": {
         "kind": "parish",
         "seed": 12,
@@ -137,22 +148,38 @@ Allowed values:
 - `kind` on events: `birth`, `death`, `marriage`, `migration`, `census`, `residence`, `other`
 - dates: `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`
 
-Open Lineage draws archival thumbnails from `visual`. You do not need image URLs. If you later host scans, keep the transcription and metadata in this JSON so the archive still works offline.
+`imageUrl` is optional. When it is present, the gallery, timeline, person drawer, family book, and document viewer show the real scan. If the image is missing or fails to load, Open Lineage falls back to the procedural SVG `visual`.
 
-## 4. Import
+## 4. CLI helpers
 
-1. Save the model output as `family-archive.json`.
+```bash
+npm run init:family
+npm run import:gedcom -- intake/family.ged
+npm run validate:archive
+npm run dev
+```
+
+- `init:family` writes a blank `public/data/my-family.json` if none exists. Pass `--force` to overwrite.
+- `import:gedcom` converts a `.ged` file into an Open Lineage archive. The default output is `public/data/my-family.json`.
+- `validate:archive` checks schema, references, dates, coordinates, and local image files. It exits non-zero on failure. With no path, it validates `public/data/my-family.json` when that file exists, otherwise the Hartwell demo archive.
+
+## 5. Preview
+
+1. Run `npm run validate:archive` and fix any errors.
 2. Run `npm run dev`.
-3. Open the **Family Tree** menu and choose **Import JSON**.
-4. Walk Tree, Artifacts, Timeline, Places, and Summary. Fix any swapped parents or missing places, then **Export JSON** as the canonical copy.
+3. Open the local URL. The app fetches `./data/my-family.json` and opens **My Family Archive**.
+4. Use the **Family Tree** menu to switch between **My Family Archive** and the **Hartwell Demo**.
+5. Walk Tree, Artifacts, Timeline, Places, and Summary. Ask the agent to enrich the next branch or story.
 
 GEDCOM remains available for trees coming from Ancestry, FamilySearch, Gramps, or MyHeritage. GEDCOM carries people and families; JSON carries the full archive, including documents, translations, events, and chapters.
 
-## 5. Review checklist
+## 6. Review checklist
 
 - Every `fatherId` / `motherId` points at a real person.
 - The root person is the one you want at the center of the fan chart.
 - Places used by events have coordinates.
 - Each artifact transcription is labeled with its original language.
+- Real scans live in `public/data/artifacts/` and `imageUrl` points at them.
 - Citations in chapters point at artifact ids.
 - Uncertain claims live in `notes`, not in invented dates.
+- `npm run validate:archive` exits 0.
