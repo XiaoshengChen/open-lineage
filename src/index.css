@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6db;
+  --color-ink: #1c1915;
+  --color-ink-soft: #5c564c;
+  --color-line: #d9d2c5;
+  --color-sage: #c5d5b8;
+  --color-sage-deep: #8aa57a;
+  --color-blue: #c5d0dc;
+  --color-blue-deep: #7f93a8;
+  --color-rose: #e0c4be;
+  --color-rose-deep: #b88880;
+  --color-ochre: #e2d3b0;
+  --color-ochre-deep: #b59a62;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow: hidden;
+}
+
+.paper-grain {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgba(90, 70, 40, 0.035) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(255, 255, 255, 0.45) 0.5px, transparent 0.5px);
+  background-size: 3px 3px, 5px 5px;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.pill {
+  background: rgba(255, 252, 247, 0.92);
+  border: 1px solid rgba(80, 70, 50, 0.08);
+  box-shadow: 0 8px 24px rgba(50, 40, 20, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.drawer-shadow {
+  box-shadow: -18px 0 40px rgba(40, 30, 16, 0.12);
+}
+
+.leaflet-container {
+  background: #dce6ea;
+  font-family: var(--font-sans);
+}
+
+.ol-marker {
+  background: transparent;
+  border: 0;
+}
+
+.ol-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #1c1915;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ol-pin {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #1c1915;
+}
+
+.ol-pin-label {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(255, 253, 248, 0.92);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(244, 241, 234, 0.8) !important;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-book {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
