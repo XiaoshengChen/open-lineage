@@ -57,7 +57,9 @@ export async function fetchMyFamilyArchive(
 export async function hydrateFamilyArchive(fetcher: typeof fetch = fetch): Promise<HydratedArchive> {
   const stored = loadStoredArchive()
   const previousSlot = loadActiveTree()
-  const file = await fetchMyFamilyArchive(fetcher)
+  // Hosted demo builds must not request the private local-intake URL.
+  // Browser-imported archives can still be restored from localStorage.
+  const file = import.meta.env.DEV ? await fetchMyFamilyArchive(fetcher) : null
 
   if (!file) {
     return {

@@ -23,6 +23,18 @@ describe('family archive hydration', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+  })
+
+  it('does not request the local-intake path in production but restores browser imports', async () => {
+    vi.stubEnv('DEV', false)
+    const stored = { ...createBlankArchive(), title: 'Browser-only import' }
+    saveStoredArchive(stored)
+    saveActiveTree('user')
+    const fetcher = vi.fn(async () => new Response(JSON.stringify(createBlankArchive())))
+    const loaded = await hydrateFamilyArchive(fetcher as unknown as typeof fetch)
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(loaded).toEqual({ userArchive: stored, slot: 'user', loadedFromFile: false })
   })
 
   it('loads a valid my-family.json file as the active archive', async () => {

@@ -13,6 +13,7 @@ intake/*
 !intake/.gitkeep
 !intake/README.md
 
-public/data/my-family.json
+public/data/*
+!public/data/artifacts/
 public/data/artifacts/*
 !public/data/artifacts/.gitkeep
