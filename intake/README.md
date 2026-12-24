@@ -15,6 +15,6 @@ Then open this repository in Cursor, Claude Code, Codex, or another coding agent
 Guide me through building my family tree with Open Lineage.
 ```
 
-The agent will read this folder, write `public/data/my-family.json`, and keep scans in `public/data/artifacts/`. Those personal files are gitignored so they stay off a public fork.
+The agent will read this folder, write `public/data/my-family.json`, and keep scans in `public/data/artifacts/`. Those personal files are gitignored. Preview them using loopback `npm run dev`; `npm run build` creates a demo-only artifact and does not copy local archive files. Never publish this folder, `public/`, or the repository itself.
 
 This README and `.gitkeep` are the only intake files meant to be committed.

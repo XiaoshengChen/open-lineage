@@ -6,7 +6,7 @@ Read this file fully before you start. The same workflow is available as the Cur
 
 ## What this project is
 
-Open Lineage is a local-first family tree and historical archive. The Vite app auto-loads `public/data/my-family.json` on startup. If that file is valid, the person sees **My Family Archive** immediately. They can still switch to the fictional **Hartwell Demo** from the **Family Tree** menu.
+Open Lineage is a local-first family tree and historical archive. The Vite app auto-loads `public/data/my-family.json` on startup only in local development (`npm run dev`). If that file is valid, the person sees **My Family Archive** immediately. They can still switch to the fictional **Hartwell Demo** from the **Family Tree** menu.
 
 Personal files stay local:
 
@@ -108,4 +108,4 @@ Follow the schema in `docs/ai-workflow.md` and `src/types.ts`.
 
 ## Privacy
 
-Family papers are sensitive. Keep them in `intake/`, `public/data/my-family.json`, and `public/data/artifacts/`. Do not upload private scans to a public service unless the person accepts that service’s retention policy. Do not commit those files.
+Family papers are sensitive. Keep them in `intake/`, `public/data/my-family.json`, and `public/data/artifacts/`. Do not upload private scans to a public service unless the person accepts that service’s retention policy. Do not commit those files. Run the private archive using `npm run dev` on loopback only; never expose the dev server or deploy the repository, `public/`, or `intake/`. `npm run build` creates a demo-only `dist/` from allowlisted public assets, and does not auto-load the private archive. Publish only a freshly built demo from a clean checkout. JSON export preserves image references; back up scans separately.

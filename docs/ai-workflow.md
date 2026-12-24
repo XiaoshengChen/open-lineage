@@ -2,7 +2,7 @@
 
 Open Lineage is a local-first archive. The smoothest path is to open this repository in Codex, Cursor, Claude Code, Windsurf, or a similar coding agent and let it follow `AGENTS.md`.
 
-The app auto-loads `public/data/my-family.json` on startup. After the agent writes that file and `npm run validate:archive` passes, refresh the browser to see **My Family Archive**. **Import JSON** is still available for a one-off file.
+The app auto-loads `public/data/my-family.json` on startup in local development (`npm run dev`). After the agent writes that file and `npm run validate:archive` passes, refresh the browser to see **My Family Archive**. **Import JSON** is still available for a one-off file.
 
 The sample Hartwell archive in this repository is fictional. Use the same shape for a real family.
 
@@ -21,7 +21,7 @@ intake/
 
 Keep original filenames if they already contain a date or place. Do not upload private papers to a public model unless you are comfortable with that service’s retention policy.
 
-`intake/*`, `public/data/my-family.json`, and `public/data/artifacts/*` are gitignored so a public fork does not publish living family records.
+`intake/` and `public/data/` personal files are gitignored. Production builds also exclude this directory independently of Git, and do not fetch the private archive URL. Keep the local dev server on loopback. Publish only a fresh demo `dist/`, never these local folders or the repository.
 
 ## 2. Ask the agent to build the archive
 
@@ -171,7 +171,7 @@ npm run dev
 4. Use the **Family Tree** menu to switch between **My Family Archive** and the **Hartwell Demo**.
 5. Walk Tree, Artifacts, Timeline, Places, and Summary. Ask the agent to enrich the next branch or story.
 
-GEDCOM remains available for trees coming from Ancestry, FamilySearch, Gramps, or MyHeritage. GEDCOM carries people and families; JSON carries the full archive, including documents, translations, events, and chapters.
+GEDCOM remains available for trees coming from Ancestry, FamilySearch, Gramps, or MyHeritage. GEDCOM carries people and families; JSON carries archive metadata, transcriptions, translations, events, chapters, and image references, not the actual scan bytes. Back up the corresponding scan files alongside it.
 
 ## 6. Review checklist
 

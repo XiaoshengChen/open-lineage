@@ -59,7 +59,7 @@ npm install
 Guide me through building my family tree with Open Lineage.
 ```
 
-The agent reads `AGENTS.md` or `CLAUDE.md`, interviews you a question or two at a time, writes `public/data/my-family.json`, and runs `npm run validate:archive` until the file is sound. The app auto-loads that archive, so you can refresh and see your own tree without clicking **Import JSON**. Personal files in `intake/`, `public/data/my-family.json`, and `public/data/artifacts/` stay gitignored.
+The agent reads `AGENTS.md` or `CLAUDE.md`, interviews you a question or two at a time, writes `public/data/my-family.json`, and runs `npm run validate:archive` until the file is sound. The app auto-loads that archive, so you can refresh and see your own tree without clicking **Import JSON**. Personal files in `intake/` and `public/data/` are gitignored. Run `npm run dev` on your own computer to auto-load them. Do not expose the local development server to the public internet.
 
 The longer schema and prompt live in [docs/ai-workflow.md](docs/ai-workflow.md).
 
@@ -72,12 +72,14 @@ npm run dev
 
 Open the local URL Vite prints. The fictional Hartwell archive is ready immediately, including pedigree collapse, translated transcriptions, and a 19-generation depth control. Use the **Family Tree** menu to switch between **Hartwell Demo** and **My Family Archive**.
 
-To make a production build:
+To make a **public demo-only** production build (does not include local family files):
 
 ```bash
 npm run build
 npm run preview
 ```
+
+Production preview shows the fictional demo in a fresh browser, even on a populated workstation. It refuses older output with unexpected top-level files until rebuilt. Continue using `npm run dev` for the private archive.
 
 ### Import GEDCOM / JSON manually
 
@@ -112,9 +114,9 @@ Unit tests cover GEDCOM parse/export round-trips, archive validation, GEDCOM-to-
 
 ### Hosting / Privacy
 
-The app is a static Vite + React + TypeScript frontend. It can be hosted on GitHub Pages, Vercel, Netlify, or any static file host. `vite.config.ts` uses a relative base so the build can live in a subdirectory.
+The app is a static Vite + React + TypeScript frontend. Publish the demo build from a clean checkout on GitHub Pages, Vercel, Netlify, or another static host. Deploy only freshly built `dist/` (never the repository, `public/`, or `intake/`). `vite.config.ts` uses a relative base so the build can live in a subdirectory. The build disables copying the local public directory and includes only the known non-personal world map from it. Rebuild before deployment; this cannot remove files uploaded by an older release.
 
-Edits stay in `localStorage` on your machine. There is no backend and no account. The Places view uses a bundled Natural Earth world map, so the archive remains usable offline. Keep living family records in the gitignored intake and `public/data` paths unless you deliberately want them in the repository.
+Edits stay in `localStorage` on your machine. There is no backend and no account. The Places view uses a bundled Natural Earth world map, so the archive remains usable offline. Keep real family records in the gitignored `intake/` and `public/data/` paths, available only through your loopback development server. The production build does not access the local-intake URL. A Git ignore rule alone does not protect files from static hosting. JSON export retains references to scans rather than embedding their bytes, so back up the exported JSON together with the original scan files.
 
 ## License
 

@@ -33,4 +33,5 @@ After they answer, ask which languages they want for translations.
 - Invent dates or relationships.
 - Ask the user to click **Import JSON** for the normal agent workflow.
 - Commit private family files.
+- Expose the local dev server or deploy the project root, `public/`, or `intake/`. Production builds are demo-only; use loopback `npm run dev` to see the private archive.
 - Overwrite `public/data/my-family.json` with `init:family` unless the user asked for `--force`.
